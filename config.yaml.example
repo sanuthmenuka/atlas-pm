@@ -1,0 +1,27 @@
+rules:
+  pr_stalled_days: 3
+  jira_at_risk_days: 4
+  k8s:
+    restarts_threshold: 3
+    crashloop_threshold: 1
+    rollout_timeout_minutes: 10
+projects:
+  PROJ:
+    jira_project_key: PROJ
+    github_repos:
+      - org/repo-api
+      - org/repo-web
+    notion_pages:
+      - page-123
+    slack_channels:
+      - C123456
+    gcal_calendars:
+      - team@example.com
+services:
+  api:
+    project_key: PROJ
+    environments:
+      staging:
+        namespace: api-staging
+      production:
+        namespace: api-prod
